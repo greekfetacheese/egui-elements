@@ -162,6 +162,18 @@ impl Label {
       self
    }
 
+   /// Set [`Self::wrap_mode`] to [`TextWrapMode::Truncate`].
+   pub fn truncate(mut self) -> Self {
+      self.wrap_mode = Some(TextWrapMode::Truncate);
+      self
+   }
+
+   /// Set [`Self::wrap_mode`] to [`TextWrapMode::Extend`].
+   pub fn extend(mut self) -> Self {
+      self.wrap_mode = Some(TextWrapMode::Extend);
+      self
+   }
+
    /// Set whether the text can be selected with the mouse.
    pub fn selectable(mut self, selectable: bool) -> Self {
       self.selectable = Some(selectable);
