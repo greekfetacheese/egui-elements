@@ -925,44 +925,67 @@ pinned (and restored when `show` returns), so a themed title bar does not flicke
 
 ## Custom window frame
 
-A helper for an app whose native decorations are off: it draws the title bar, the three window
-controls and the eight resize grips around your content, from the installed `Theme`.
+A helper for an app whose native decorations are off: it draws the title strip, the three window
+controls and the eight resize grips around your content. Everything it paints is a
+`WindowFrameStyle`.
 
-**Signature** `window_frame(ui, title, |ui| …) -> InnerResponse<R>`
+**Signature** `WindowFrame::new(title).style(style).show(ui, |ui| ..) -> InnerResponse<R>`;
+`window_frame(ui, title, |ui| ..)` is the same thing on the theme's own chrome.
 
 ```rust
 use egui::ViewportBuilder;
-use egui_elements::window_frame;
+use egui_elements::window_frame::{WindowFrame, WindowFrameStyle};
 
-// once, when the app starts
+// once, when the app starts: no OS chrome, and a transparent surface for the
+// rounded corners and the shadow band
 let viewport = ViewportBuilder::default()
     .with_decorations(false)
-    .with_transparent(true); // rounded corners need it
+    .with_transparent(true)
+    .with_inner_size([820.0, 540.0]); // the card plus the band on every side
 
 // every frame, from the root `Ui`
-window_frame(ui, "My app", |ui| {
+let style = WindowFrameStyle::native(&theme);
+WindowFrame::new("My app").style(style).show(ui, |ui| {
     ui.label("This is just the contents of the window.");
 });
 ```
 
-- **Colours are `Theme` slots**, never `Visuals`: the bar is `colors.title_bar`, its divider and the
-  frame stroke are `colors.border`, the body sits on `theme.window_frame`, and the controls use
-  `hover` / `highlight` / `error` with `colors.ink_on` for the glyph. Heights, paddings and grip
-  widths come from `ThemeSpacing` and `Typography`, so switching the palette — or moving the
-  editor's spacing sliders — repaints the chrome on the next frame.
+- **Two constructors.** `WindowFrameStyle::from_theme(&theme)` is every colour and metric from the
+  `Theme` — the title strip is `colors.title_bar`, the card is `theme.window_frame`, and the
+  controls and grips are sized from `ThemeSpacing` — so a palette switch repaints the chrome on the
+  next frame. `WindowFrameStyle::native(&theme)` is a desktop-like chrome: the strip takes one of
+  two fixed ramps (`NATIVE_TITLE_BAR_DARK` for every dark palette, `NATIVE_TITLE_BAR_LIGHT` for
+  every light one), the card floats on a soft shadow, and the grips are a whole spacing step wide.
+  Both are plain structs with public fields, so a host overrides one field and keeps the rest:
+  `WindowFrameStyle { title_fill: Fill::vertical(a, b), ..WindowFrameStyle::native(&theme) }`.
+- **The shadow lives in a transparent band.** epaint cannot paint outside the window surface, so a
+  real drop shadow needs the card inset from the window edge. `native` sets `shadow_margin` to 30
+  points and paints the shadow into that band; the window is bigger than the card looks.
+  `shadow_margin: 0.0` paints edge to edge, where the shadow is clipped away. A maximized window
+  drops the band, the shadow, the rounded corners and the grips automatically.
+- **The grips are the window's border.** They are measured from the window's own edge inward, so
+  the transparent band counts as a grip: the pointer catches the border where a native window's
+  invisible frame would be. Edges are `spacing.sm` (8 pt) thick and corners `2 × sm`, and they are
+  registered after the title strip, so the top edge and the top corners resize instead of dragging.
+  The controls are registered last, so they win over the corner grips.
+- **A drag on an unfocused window is not lost.** egui-winit ignores `StartDrag` while the window is
+  unfocused (on X11 a drag taken without focus holds the pointer grab for good), and a window
+  launched from a terminal is routinely mapped unfocused. The frame asks for focus and re-issues
+  the drag on the next frame, while the button is still down; an eframe app can also
+  `send_viewport_cmd(ViewportCommand::Focus)` once at startup.
 - **The window controls stay clickable while a `Modal` is open.** A modal owns egui's input layer,
   so every widget below it stops receiving clicks. While a modal is up the three controls are drawn
   on the first layer above the modal layer (`Order::Foreground` for the crate's `Modal`);
   everything else in the frame — the drag area and the grips — stays behind it, because moving or
   resizing the window is not part of the dialog. A modal parked on `Order::Debug` has no layer above
   it, so the controls fall back to where they are and the modal blocks them.
-- **Behaviour:** dragging the title bar sends `ViewportCommand::StartDrag`, double-clicking it toggles
-  `Maximized`, the controls send `Minimized` / `Maximized` / `Close`, and the grips send
+- **Behaviour:** dragging the title strip sends `ViewportCommand::StartDrag`, double-clicking it
+  toggles `Maximized`, the controls send `Minimized` / `Maximized` / `Close`, and the grips send
   `BeginResize(..)` for their edge or corner — without them an undecorated window cannot be resized
   by hand.
-- The frame fills the space available in `ui`; the closure gets a child `Ui` inset one
-  `ThemeSpacing::lg` step below the title bar. The glyphs are painted line art, so the chrome does
-  not depend on the host's fonts.
+- The frame fills the space available in `ui`; the closure gets a child `Ui` inset
+  `body_padding` below the title strip. The glyphs are painted line art, so the chrome does not
+  depend on the host's fonts.
 
 Proof: `cargo run --example window_frame`.
 

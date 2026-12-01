@@ -126,7 +126,7 @@ pub use widgets::{
    Spread, SubMenuItem, Switch, Tabs, TabsStyle, TabsVisuals, TextEdit, TextEditOutput, Toast,
    Toasts, ToggleShadow, ToggleVisuals, Window,
 };
-pub use window_frame::window_frame;
+pub use window_frame::{WindowFrame, WindowFrameStyle, window_frame};
 
 #[cfg(feature = "secure-types")]
 pub use widgets::{SecureSpeech, SecureTextEdit};
