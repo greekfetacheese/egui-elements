@@ -178,6 +178,7 @@ states, contrast policy, how to add a palette — is [docs/theme.md](docs/theme.
 | `particles` / `light` / `lightning` | each particle effect with its settings window | `cargo run --example particles` |
 | `popover` | anchored picker, action menu and above-side inspector | `cargo run --example popover` |
 | `gradient` | `Fill` / `Gradient` on frames and buttons | `cargo run --example gradient` |
+| `window_frame` | a custom OS window frame: styled title strip, window controls, resize grips, shadow band | `cargo run --example window_frame` |
 
 Every widget also has its own proof example — `checkbox`, `radio`, `switch`, `slider`, `tabs`,
 `toast`, `badge`, `avatar`, `indicator`, `spinner`, `ripples`, `orb`, `popover`, `menu`, `combo_box`,
