@@ -54,6 +54,8 @@
 //! - [`utils`] — [`theme_switcher`](crate::utils::theme_switcher), [`mix`],
 //!   [`contrast_ratio`], HSLA helpers
 //! - [`visuals`] — per-widget chrome (`ButtonVisuals`, `TextEditVisuals`, …)
+//! - [`window_frame`](crate::window_frame::window_frame) — a custom OS window frame (title bar,
+//!   controls, resize grips) painted from the installed theme
 //! - [`gradient`] — [`Fill`] (a solid colour or a [`Gradient`]) and the two-stop mesh it paints
 //!
 //! # Features
@@ -98,6 +100,7 @@ pub mod themes;
 pub mod utils;
 pub mod visuals;
 pub mod widgets;
+pub mod window_frame;
 
 pub use announce::Announcer;
 pub use gradient::{Fill, Gradient, GradientDir};
@@ -123,6 +126,7 @@ pub use widgets::{
    Spread, SubMenuItem, Switch, Tabs, TabsStyle, TabsVisuals, TextEdit, TextEditOutput, Toast,
    Toasts, ToggleShadow, ToggleVisuals, Window,
 };
+pub use window_frame::window_frame;
 
 #[cfg(feature = "secure-types")]
 pub use widgets::{SecureSpeech, SecureTextEdit};

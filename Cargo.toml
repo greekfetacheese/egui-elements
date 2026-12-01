@@ -157,5 +157,8 @@ required-features = ["secure-types"]
 [[example]]
 name = "gradient"
 
+[[example]]
+name = "window_frame"
+
 [package.metadata.docs.rs]
 all-features = true

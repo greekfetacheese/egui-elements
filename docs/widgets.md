@@ -923,6 +923,49 @@ The rest of the builder is forwarded from `egui::Window`: `.resizable(false)`, `
 `.collapsible(..)`, `.anchor(..)` all behave as they do upstream. Only the focus-driven title fill is
 pinned (and restored when `show` returns), so a themed title bar does not flicker between states.
 
+## Custom window frame
+
+A helper for an app whose native decorations are off: it draws the title bar, the three window
+controls and the eight resize grips around your content, from the installed `Theme`.
+
+**Signature** `window_frame(ui, title, |ui| …) -> InnerResponse<R>`
+
+```rust
+use egui::ViewportBuilder;
+use egui_elements::window_frame;
+
+// once, when the app starts
+let viewport = ViewportBuilder::default()
+    .with_decorations(false)
+    .with_transparent(true); // rounded corners need it
+
+// every frame, from the root `Ui`
+window_frame(ui, "My app", |ui| {
+    ui.label("This is just the contents of the window.");
+});
+```
+
+- **Colours are `Theme` slots**, never `Visuals`: the bar is `colors.title_bar`, its divider and the
+  frame stroke are `colors.border`, the body sits on `theme.window_frame`, and the controls use
+  `hover` / `highlight` / `error` with `colors.ink_on` for the glyph. Heights, paddings and grip
+  widths come from `ThemeSpacing` and `Typography`, so switching the palette — or moving the
+  editor's spacing sliders — repaints the chrome on the next frame.
+- **The window controls stay clickable while a `Modal` is open.** A modal owns egui's input layer,
+  so every widget below it stops receiving clicks. While a modal is up the three controls are drawn
+  on the first layer above the modal layer (`Order::Foreground` for the crate's `Modal`);
+  everything else in the frame — the drag area and the grips — stays behind it, because moving or
+  resizing the window is not part of the dialog. A modal parked on `Order::Debug` has no layer above
+  it, so the controls fall back to where they are and the modal blocks them.
+- **Behaviour:** dragging the title bar sends `ViewportCommand::StartDrag`, double-clicking it toggles
+  `Maximized`, the controls send `Minimized` / `Maximized` / `Close`, and the grips send
+  `BeginResize(..)` for their edge or corner — without them an undecorated window cannot be resized
+  by hand.
+- The frame fills the space available in `ui`; the closure gets a child `Ui` inset one
+  `ThemeSpacing::lg` step below the title bar. The glyphs are painted line art, so the chrome does
+  not depend on the host's fonts.
+
+Proof: `cargo run --example window_frame`.
+
 ## Modal
 
 A centered themed card over a dimmed backdrop that swallows clicks: heading, optional subtitle and
