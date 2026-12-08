@@ -5,7 +5,9 @@ use egui_elements::egui_lucide::Lucide;
 use egui_elements::layout::{CrossAlign, Flex, Item};
 use egui_elements::theme::{ThemeColors, ThemeSpacing};
 use egui_elements::utils::mix;
-use egui_elements::widgets::{Avatar, AvatarGroup, AvatarVisuals, Badge, Label, SecureTextEdit as TextEdit};
+use egui_elements::widgets::{
+   Avatar, AvatarGroup, AvatarVisuals, Badge, Label, SecureTextEdit as TextEdit,
+};
 
 use crate::TelegramApp;
 use crate::data::{self, Chat};
