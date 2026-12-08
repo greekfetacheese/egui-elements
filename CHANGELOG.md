@@ -33,7 +33,9 @@ on purpose**: bumping it, tagging and publishing is the release step, not part o
 - `Checkbox`, `Radio`, `Switch` with the shared `ToggleVisuals` / `ToggleShadow` (the historic
   `CheckboxVisuals` / `CheckboxShadow` names stay as aliases).
 - `Button::icon(image)` — the chrome-less icon form: no font-height clamp and symmetric padding.
-- `Chip` / `ChipRole` — an auto-width chip.
+- `Chip` / `ChipRole` — an auto-width chip; `.bg(Color32)` and `.text_color(Color32)` replace the
+  role tint's fill and ink (unchecked, so a custom fill needs a matching ink), and `.bg` also
+  fills an `outline` chip.
 - `Slider` / `SliderVisuals` — the Web Awesome slider.
 - `Badge`, `BadgeAnchor`, `BadgeCorner`, `BadgePulse`, `BadgeBounce`, `BadgeBounceTrigger` — inside and
   straddling badges with a pulsing halo and a one-shot hop.

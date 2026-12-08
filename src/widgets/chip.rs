@@ -4,6 +4,9 @@
 //! [`Badge`](crate::widgets::Badge), whose circle grows with the label. The fill comes from
 //! [`ThemeColors::tint`](crate::theme::ThemeColors::tint), so every [`ChipRole`] keeps AA ink
 //! without per-theme tuning.
+//!
+//! [`Chip::bg`] and [`Chip::text_color`] replace either half of that pair when the palette is
+//! not the colour you want.
 
 use crate::theme::{Theme, ThemeColors};
 use egui::{
@@ -50,11 +53,17 @@ const DOT_GAP: f32 = 6.0;
 ///
 /// ```
 /// # use egui::__run_test_ui;
+/// # use egui::Color32;
 /// # use egui_elements::widgets::{Chip, ChipRole};
 /// # __run_test_ui(|ui| {
 /// ui.add(Chip::new("Design").role(ChipRole::Info));
 /// ui.add(Chip::new("Needs reply").role(ChipRole::Warning).dot(true));
 /// ui.add(Chip::new("Archived").outline(true));
+/// ui.add(
+///    Chip::new("Pinned")
+///       .bg(Color32::from_rgb(0x2d, 0x33, 0x3e))
+///       .text_color(Color32::WHITE),
+/// );
 /// # });
 /// ```
 #[must_use = "You should put this widget in a ui with `ui.add(widget);`"]
@@ -62,6 +71,8 @@ const DOT_GAP: f32 = 6.0;
 pub struct Chip {
    text: WidgetText,
    role: ChipRole,
+   bg: Option<Color32>,
+   text_color: Option<Color32>,
    dot: bool,
    outline: bool,
    text_style: TextStyle,
@@ -75,6 +86,8 @@ impl Chip {
       Self {
          text: text.into(),
          role: ChipRole::Neutral,
+         bg: None,
+         text_color: None,
          dot: false,
          outline: false,
          text_style: TextStyle::Small,
@@ -86,6 +99,24 @@ impl Chip {
    /// Fill and ink colour. Defaults to [`ChipRole::Neutral`].
    pub fn role(mut self, role: ChipRole) -> Self {
       self.role = role;
+      self
+   }
+
+   /// Fill colour, replacing the tint the role would paint.
+   ///
+   /// The label ink stays the tint's unless [`Self::text_color`] replaces it too, so a custom
+   /// fill usually needs a matching ink. Applies to an [`Self::outline`] chip as well, where it
+   /// fills the pill instead of leaving it transparent.
+   pub fn bg(mut self, bg: Color32) -> Self {
+      self.bg = Some(bg);
+      self
+   }
+
+   /// Label ink colour, replacing the tint's.
+   ///
+   /// Unchecked: the crate's contrast rules run on the tint, not on a colour you supply.
+   pub fn text_color(mut self, text_color: Color32) -> Self {
+      self.text_color = Some(text_color);
       self
    }
 
@@ -155,6 +186,8 @@ impl Widget for Chip {
             let (fill, ink) = colors.tint(role_color);
             (fill, ink, Stroke::NONE)
          };
+         let fill = self.bg.unwrap_or(fill);
+         let ink = self.text_color.unwrap_or(ink);
          ui.painter().add(RectShape::new(
             rect,
             corner,

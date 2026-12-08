@@ -457,17 +457,27 @@ the text (unlike `Badge`, whose circle grows with the label) and takes its fill 
 `ThemeColors::tint`, so the label keeps AA contrast in every theme.
 
 ```rust
+use egui::Color32;
 use egui_elements::widgets::{Chip, ChipRole};
 
 ui.add(Chip::new("Design").role(ChipRole::Info));
 ui.add(Chip::new("Needs reply").role(ChipRole::Warning).dot(true));
 ui.add(Chip::new("Archived").outline(true));
+ui.add(
+    Chip::new("Pinned")
+        .bg(Color32::from_rgb(0x2d, 0x33, 0x3e))
+        .text_color(Color32::WHITE),
+);
 ```
 
 `ChipRole` picks the palette slot (`Neutral`, `Accent`, `Info`, `Success`, `Warning`,
 `Error`). `.dot(true)` prefixes a status dot in the role colour; `.outline(true)` swaps the
 tinted fill for a role-coloured border with theme text. Sizing knobs: `.padding(Vec2)`,
 `.corner_radius(f32)` (default is a pill) and `.text_style(TextStyle)`.
+
+Colour overrides: `.bg(Color32)` replaces the role's tint and `.text_color(Color32)` its ink.
+Both bypass the tint's contrast correction, so a custom fill needs a matching ink; `.bg` also
+fills an outline chip, which is otherwise transparent.
 
 ## Label
 
