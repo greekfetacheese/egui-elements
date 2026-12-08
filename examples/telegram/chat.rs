@@ -10,7 +10,7 @@ use egui_elements::egui_lucide::Lucide;
 use egui_elements::layout::{CrossAlign, Flex, Item};
 use egui_elements::theme::{Elevation, Theme, ThemeColors};
 use egui_elements::utils::mix;
-use egui_elements::widgets::{Avatar, AvatarGroup, AvatarVisuals, Frame, Label, TextEdit};
+use egui_elements::widgets::{Avatar, AvatarGroup, AvatarVisuals, Frame, Label, SecureTextEdit as TextEdit};
 
 use crate::TelegramApp;
 use crate::data::{self, Chat, Msg, MsgBody, MsgStatus, Quote};

@@ -3,7 +3,7 @@
 //! Run with: `cargo run --example text_edit`
 
 use eframe::egui::*;
-use egui_elements::widgets::{Frame as Card, TextEdit};
+use egui_elements::widgets::{Frame as Card, SecureTextEdit as TextEdit};
 use egui_elements::{Theme, ThemeKind, utils};
 
 fn main() -> eframe::Result {

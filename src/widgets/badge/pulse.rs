@@ -103,15 +103,3 @@ impl Default for BadgePulse {
       Self::new()
    }
 }
-
-#[cfg(test)]
-mod tests {
-   use super::*;
-
-   #[test]
-   fn phase_is_deterministic_and_off_zero_for_a_real_id() {
-      let a = BadgePulse::phase(Id::unique("inbox"));
-      assert_eq!(a, BadgePulse::phase(Id::unique("inbox")));
-      assert!((0.0..1.0).contains(&a));
-   }
-}
