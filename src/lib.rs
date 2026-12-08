@@ -65,7 +65,6 @@
 //! | `secure-types` | [`SecureString`](https://docs.rs/secure-types) buffers, credentials form, virtual keyboard |
 //! | `qr-image` | Encode a string as a QR [`Image`](egui::Image) |
 //! | `qr-scanner` | Linux/Windows screen-capture QR scanner (`xcap` + `rqrr-zeroize`) |
-//! | `elegance` | Push the current palette into [`egui-elegance`](https://docs.rs/egui-elegance) |
 //! | `full` | All of the above |
 //!
 //! Run the showcase with:

@@ -24,7 +24,6 @@ qrcodegen-no-heap = { version = "1", optional = true }
 image = { version = "0.25", optional = true, default-features = false, features = [
     "png",
 ] }
-egui-elegance = { version = "0.18", optional = true }
 egui-lucide = { version = "0.2", optional = true }
 
 
@@ -40,8 +39,7 @@ qr-scanner = [
 ]
 secure-types = ["dep:secure-types", "lucide"]
 qr-image = ["dep:qrcodegen-no-heap", "dep:image"]
-elegance = ["dep:egui-elegance"]
-full = ["serde", "qr-scanner", "secure-types", "qr-image", "elegance", "lucide"]
+full = ["serde", "qr-scanner", "secure-types", "qr-image", "lucide"]
 
 [dev-dependencies]
 # `accesskit` is what puts a window on the accessibility bus at all: without it eframe

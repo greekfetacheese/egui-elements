@@ -50,7 +50,6 @@ Built against egui 0.37. Enable only the features you need — nothing below is 
 | `secure-types` | [`secure-types`](https://crates.io/crates/secure-types) (`SecureString`) buffers; `SecureInputField`, `CredentialsForm`, `VirtualKeyboard`. Enables `lucide`. |
 | `qr-image` | encode a string as a PNG QR `egui::Image` (`qrcodegen-no-heap` + `image`) |
 | `qr-scanner` | Linux/Windows screen-capture QR scanner (`xcap` + `enigo` + `rqrr-zeroize`). Also enables `secure-types` and `lucide`; `QRScanner` is exported on Linux and Windows only. System packages: [docs/components.md](docs/components.md#qr-scanner-system-packages). |
-| `elegance` | convert the current theme into [`egui-elegance`](https://crates.io/crates/egui-elegance) so elegance widgets match |
 | `full` | all of the above |
 
 Widgets, themes, the editor and the layout / motion engines work with **no features** enabled.

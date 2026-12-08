@@ -1003,22 +1003,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "egui-elegance"
-version = "0.18.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7f70b3c5bb4ecb9c6f8a1142b9d8f0e4fa59db05882c3285e1062a677e9fd029"
-dependencies = [
- "egui",
- "js-sys",
-]
-
-[[package]]
 name = "egui-elements"
 version = "1.4.0"
 dependencies = [
  "eframe",
  "egui",
- "egui-elegance",
  "egui-lucide",
  "egui_extras",
  "enigo",
