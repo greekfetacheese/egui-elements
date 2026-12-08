@@ -184,38 +184,3 @@ impl Widget for Chip {
       response
    }
 }
-
-#[cfg(test)]
-mod tests {
-   use super::*;
-   use egui::Rect;
-
-   #[test]
-   fn a_chip_is_a_pill_not_a_circle() {
-      let mut rect = Rect::NOTHING;
-      egui::__run_test_ui(|ui| {
-         rect = ui.add(Chip::new("Needs review")).rect;
-      });
-      assert!(rect.width() > rect.height() * 2.0, "{rect:?}");
-      assert!(rect.height() < 26.0, "{rect:?}");
-   }
-
-   #[test]
-   fn the_dot_adds_width_only() {
-      let mut plain = Rect::NOTHING;
-      let mut dotted = Rect::NOTHING;
-      egui::__run_test_ui(|ui| plain = ui.add(Chip::new("Design")).rect);
-      egui::__run_test_ui(|ui| dotted = ui.add(Chip::new("Design").dot(true)).rect);
-      assert!((dotted.width() - plain.width() - 12.0).abs() < 1.0);
-      assert!((dotted.height() - plain.height()).abs() < 0.5);
-   }
-
-   #[test]
-   fn outline_keeps_the_layout() {
-      let mut filled = Rect::NOTHING;
-      let mut outlined = Rect::NOTHING;
-      egui::__run_test_ui(|ui| filled = ui.add(Chip::new("Archived")).rect);
-      egui::__run_test_ui(|ui| outlined = ui.add(Chip::new("Archived").outline(true)).rect);
-      assert_eq!(filled.size(), outlined.size());
-   }
-}

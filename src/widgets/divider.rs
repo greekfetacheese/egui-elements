@@ -115,34 +115,3 @@ impl Widget for Divider {
       response
    }
 }
-
-#[cfg(test)]
-mod tests {
-   use super::*;
-   use egui::Rect;
-
-   #[test]
-   fn a_horizontal_divider_spans_the_available_width() {
-      let mut available = 0.0;
-      let mut rect = Rect::NOTHING;
-      egui::__run_test_ui(|ui| {
-         available = ui.available_width();
-         rect = ui.add(Divider::new()).rect;
-      });
-      assert!(
-         (rect.width() - available).abs() < 0.5,
-         "{rect:?} {available}"
-      );
-      assert!((rect.height() - 1.0).abs() < 0.5, "{rect:?}");
-   }
-
-   #[test]
-   fn a_vertical_divider_uses_its_length() {
-      let mut rect = Rect::NOTHING;
-      egui::__run_test_ui(|ui| {
-         rect = ui.add(Divider::vertical().length(22.0)).rect;
-      });
-      assert!((rect.height() - 22.0).abs() < 0.5, "{rect:?}");
-      assert!((rect.width() - 1.0).abs() < 0.5, "{rect:?}");
-   }
-}

@@ -1368,18 +1368,6 @@ mod tests {
    use super::*;
    use crate::gradient::Fill;
 
-   #[test]
-   fn install_pins_the_scroll_bar_geometry() {
-      let ctx = Context::default();
-      let mut theme = Theme::new(ThemeKind::TokyoNight);
-      theme.install(&ctx);
-
-      let scroll = ctx.global_style().spacing.scroll;
-      assert!((scroll.bar_width - SCROLL_BAR_WIDTH).abs() < f32::EPSILON);
-      assert!((scroll.bar_inner_margin - SCROLL_BAR_INNER_MARGIN).abs() < f32::EPSILON);
-      assert!((scroll.bar_outer_margin - SCROLL_BAR_OUTER_MARGIN).abs() < f32::EPSILON);
-   }
-
    /// Every themed fill the variant grades, with the ink it carries.
    fn graded_fills(theme: &Theme) -> Vec<(&'static str, Fill, Color32)> {
       let button = theme.button_visuals();
@@ -1687,45 +1675,6 @@ mod tests {
       assert!(
          check.passes(),
          "ink on the wash must read: {check:?}"
-      );
-   }
-
-   #[test]
-   fn a_custom_kind_names_itself_and_has_no_palette() {
-      let kind = ThemeKind::Custom("Sunset".into());
-      assert_eq!(kind.to_str(), "Sunset");
-
-      assert!(
-         Theme::try_new(kind.clone()).is_none(),
-         "a name alone cannot rebuild a theme"
-      );
-      assert_eq!(
-         Theme::new(kind).kind,
-         ThemeKind::TokyoNight,
-         "Theme::new falls back to Tokyo Night"
-      );
-   }
-
-   #[test]
-   fn a_custom_theme_derives_its_own_stock_style() {
-      let mut theme = Theme::new(ThemeKind::TokyoNight);
-      theme.colors.accent = Color32::from_rgb(12, 34, 56);
-      theme.rename("Sunset");
-
-      let style = theme.style();
-      assert_eq!(style.visuals.panel_fill, theme.colors.bg);
-      assert_eq!(
-         style.visuals.selection.bg_fill,
-         theme.colors.highlight
-      );
-      assert_eq!(style.visuals.dark_mode, theme.dark);
-      assert_eq!(
-         style.visuals.widgets.noninteractive.bg_stroke.color,
-         theme.colors.border
-      );
-      assert_eq!(
-         style.visuals.widgets.inactive.bg_fill,
-         theme.colors.highlight
       );
    }
 

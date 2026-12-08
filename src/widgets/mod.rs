@@ -27,7 +27,6 @@ pub mod row;
 pub mod secure_text_edit;
 pub mod slider;
 pub mod tabs;
-pub mod text_edit;
 pub mod toast;
 pub mod toggle;
 pub mod window;
@@ -51,7 +50,6 @@ pub use row::Row;
 pub use secure_text_edit::{SecureSpeech, SecureTextEdit};
 pub use slider::{Slider, SliderVisuals};
 pub use tabs::{Tabs, TabsStyle, TabsVisuals};
-pub use text_edit::{TextEdit, TextEditOutput};
 pub use toast::{Toast, Toasts};
 pub use toggle::{
    Checkbox, CheckboxShadow, CheckboxVisuals, Radio, Switch, ToggleShadow, ToggleVisuals,

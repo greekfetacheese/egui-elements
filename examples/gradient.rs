@@ -9,7 +9,7 @@
 use eframe::egui::*;
 use egui_elements::gradient::{Fill, Gradient, GradientDir};
 use egui_elements::utils;
-use egui_elements::widgets::{Button, Frame as Card, Label, TextEdit};
+use egui_elements::widgets::{Button, Frame as Card, Label, SecureTextEdit as TextEdit};
 use egui_elements::{Theme, ThemeKind, ThemeVariant};
 
 /// The four axes, in the order the rack shows them.

@@ -120,8 +120,8 @@ pub use widgets::{
    ComboBox, Divider, FpsMeter, FpsStats, Frame, FrameAccessibility, HoldBurst, HoldSettings,
    Indicator, IndicatorState, IntoModalId, Label, Menu, MenuItem, MenuSection, Modal, MultiLabel,
    Orb, Popover, PopoverSide, Radio, Ripple, Row, Slider, SliderVisuals, Spinner, SpinnerShadow,
-   Spread, SubMenuItem, Switch, Tabs, TabsStyle, TabsVisuals, TextEdit, TextEditOutput, Toast,
-   Toasts, ToggleShadow, ToggleVisuals, Window,
+   Spread, SubMenuItem, Switch, Tabs, TabsStyle, TabsVisuals, Toast, Toasts, ToggleShadow,
+   ToggleVisuals, Window,
 };
 
 #[cfg(feature = "secure-types")]
