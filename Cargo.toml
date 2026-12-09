@@ -11,7 +11,7 @@ categories = ["gui"]
 repository = "https://github.com/greekfetacheese/egui-elements"
 
 [dependencies]
-egui = { version = "0.37", default-features = false }
+egui = { version = "0.38", default-features = false }
 
 serde = { version = "1", optional = true, features = ["derive"] }
 secure-types = { version = "0.6", optional = true }
@@ -45,7 +45,7 @@ full = ["serde", "qr-scanner", "secure-types", "qr-image", "lucide"]
 # `accesskit` is what puts a window on the accessibility bus at all: without it eframe
 # builds no adapter, screen readers see nothing, and Orca falls back to its own key echo
 # (which speaks the typed character even inside a password field).
-eframe = { version = "0.37", default-features = false, features = [
+eframe = { version = "0.38", default-features = false, features = [
     "glow",
     "default_fonts",
     "wayland",
@@ -54,8 +54,8 @@ eframe = { version = "0.37", default-features = false, features = [
     "accesskit",
 ] }
 rfd = "0.17"
-egui_extras = { version = "0.37", features = ["image", "svg"] }
-egui = { version = "0.37", features = ["default_fonts"] }
+egui_extras = { version = "0.38", features = ["image", "svg"] }
+egui = { version = "0.38", features = ["default_fonts"] }
 # Tests the `serde` feature's derives only; never a normal dependency, so it
 # cannot leak into a consumer's graph.
 serde_json = "1"

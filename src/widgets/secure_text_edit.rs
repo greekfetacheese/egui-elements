@@ -9,7 +9,7 @@ use egui::{
 };
 
 use crate::gradient::Fill;
-use crate::motion::{InteractT, Lerp, Motion};
+use crate::motion::{InteractT, Motion};
 use crate::theme::Theme;
 use crate::visuals::TextEditVisuals;
 use std::{fmt::Debug, hash::Hash, sync::Arc};
