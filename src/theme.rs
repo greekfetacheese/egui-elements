@@ -16,7 +16,7 @@ use crate::visuals::*;
 use egui::{
    Color32, Context, CornerRadius, Frame, Id, Margin, Shadow, Spacing, Stroke, Style, Vec2,
    Visuals,
-   style::{Selection, WidgetVisuals, Widgets},
+   style::{CodeVisuals, Selection, WidgetVisuals, Widgets},
    vec2,
 };
 
@@ -362,7 +362,10 @@ impl Theme {
          hyperlink_color: colors.info,
          faint_bg_color: colors.bg,
          extreme_bg_color: colors.widget_bg,
-         code_bg_color: colors.bg,
+         code: CodeVisuals {
+            bg_color: colors.bg,
+            ..Default::default()
+         },
          warn_fg_color: colors.warning,
          error_fg_color: colors.error,
          window_corner_radius: radius,

@@ -541,7 +541,7 @@ impl ThemeEditor {
             self.hsla_edit_button.show(
                "code_bg_color1",
                ui,
-               &mut theme.style.visuals.code_bg_color,
+               &mut theme.style.visuals.code.bg_color,
             );
 
             ui.label("Warning Text Color");
