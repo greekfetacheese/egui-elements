@@ -6,7 +6,7 @@ Time, in one place: eased value animation and two containers that animate what t
 use egui_elements::motion::{Collapse, Easing, Fade, FadeMode, Lerp, Motion, animate, animate_with};
 ```
 
-`motion` is re-exported at the crate root as well. Run the proof: `cargo run --example motion`.
+`motion` is re-exported at the crate root as well. Run the proof: `cargo run --example demo --features full`.
 
 ---
 
@@ -70,7 +70,7 @@ body keeps running. `Collapse` animates a body's own measured height and returns
 can size a scroll area or a following gap from it. Both take `.motion(..)` and key their state on the
 `id`.
 
-**Proof:** `cargo run --example motion`.
+**Proof:** `cargo run --example demo --features full`.
 
 ---
 
@@ -259,7 +259,7 @@ animated band and advances the cursor by that band, so all four pieces go.
 ## 8. Proof
 
 ```sh
-cargo run --example motion
+cargo run --example demo --features full
 ```
 
 Six sections, one claim each:
@@ -301,7 +301,7 @@ unconditional `request_repaint` is correct.
 | repaint | while `q < 1`, and always for `Loop` | every visible frame |
 | measured ratios | `amplitude = 0.5 x d` | `scale = 1.9`, `alpha = 0.50`, `period 1.5 s` |
 
-Prove it: `cargo run --example badge` — the second badge in "The reference" loops while the `Loop` badge in
+Prove it: `cargo run --example demo --features full` — the second badge in "The reference" loops while the `Loop` badge in
 "Triggers" hops every 2.2 s. A 30 fps capture of that window measures the halo at 1.90 x the diameter holding
 alpha 0.51, and the hop peaking 7.5 px up on a 16 pt badge configured for 8.
 
@@ -322,5 +322,5 @@ that number. Two consequences worth keeping:
 - The underline style reads the same number: its bar is the same lerp, seated on the baseline instead of
   filling the segment, and the clicked tab keeps its hover wash until that number has reached it.
 
-Prove it: `cargo run --example tabs`, and the `Tabs` tests, which read the painted shapes rather than the
+Prove it: `cargo run --example demo --features full`, and the `Tabs` tests, which read the painted shapes rather than the
 widget's state — the indicator is the one `Shape::Rect` carrying `highlight` in an `Instant`-free frame.

@@ -39,7 +39,7 @@
 //! [`Avatar::ink`] (or a whole [`AvatarVisuals`]) for the pastel. Initials shrink to fit when the text is
 //! wider than the plate, so two letters never spill out of the circle.
 //!
-//! Run the proof with: `cargo run --example avatar`
+//! Run the proof with: `cargo run --example demo --features full`
 //!
 //! [`ThemeColors::bg`]: crate::theme::ThemeColors::bg
 //! [`ThemeColors::accent`]: crate::theme::ThemeColors::accent
