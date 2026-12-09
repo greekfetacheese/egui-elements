@@ -5,8 +5,12 @@ All notable changes to `egui-elements`, newest first. The format follows
 
 ## [Unreleased]
 
-Everything below landed after the 1.4.0 release (`4c663ae`, 2026-10-25). **The version is still 1.4.0
-on purpose**: bumping it, tagging and publishing is the release step, not part of the feature work.
+## [2.0.0] - 2026-12-09
+
+The first release since 1.4.0 (`4c663ae`, 2026-10-25). It is a major release: the crate now builds on
+egui 0.38, every themed fill is a flat colour or a two-stop gradient, the scroll-bar geometry lives on
+the theme, and the optional `egui-elegance` integration is gone. **Breaking** lists the migration
+points.
 
 ### Added
 
@@ -17,6 +21,8 @@ on purpose**: bumping it, tagging and publishing is the release step, not part o
 - `Flex` / `Item` — a CSS-flexbox subset: `grow`, `Fixed` / `Auto` / `Fr`, gap, align and justify.
 - `Table`, `TableHeader`, `TableRow`, `TableScroll` / `TableUi` — data-driven `fixed` / `auto` / `fr`
   columns, a pinned header, viewport-only rows, row dividers and per-cell alignment.
+- `Table::row_frame(frame)` — draw each body row inside a frame (`impl Into<Frame>`, so the crate's
+  `Frame` or an `egui::Frame`) instead of a divider; the frame's margins join the row pitch.
 
 **Motion**
 
@@ -42,6 +48,8 @@ on purpose**: bumping it, tagging and publishing is the release step, not part o
 - `Indicator` / `IndicatorState` — a status dot with an optional pulse and an optional outline
   (`.ring(Stroke)`).
 - `Label::text(text)` — the common label constructor without a `None` image argument.
+- `Label::truncate()` / `Label::extend()` — the other two wrap modes beside `.wrap()`, setting
+  `TextWrapMode::Truncate` and `TextWrapMode::Extend`.
 - `Avatar` / `AvatarGroup` / `AvatarVisuals` — an overlapping stack that fans out on hover.
 - `Toast` / `Toasts` — a toast stack with auto-dismiss and a persistent variant.
 - `Menu`, `MenuItem`, `MenuSection`, `SubMenuItem` — the forked menu family.
@@ -117,6 +125,18 @@ on purpose**: bumping it, tagging and publishing is the release step, not part o
   user a focus stop and can never help them), per field or for all three credential rows in one call.
   Both flags default to `true`, so nothing changes unless a host opts in; disabling the QR flag also
   stops an overlay that was already open.
+- `TableHeader::cell_named` / `TableRow::cell_named` — name a cell's contents for assistive
+  technology; the table reports a `Table` node with one `Row` per body row and a `Cell` per cell
+  (the header's are `ColumnHeader`).
+- `Tabs` is a `TabList` whose focused tab answers Left / Right the way the ARIA tabs pattern asks,
+  moving the selection and the keyboard focus together.
+- `Menu` opens as a menu rather than a dialog, and the `ComboBox` trigger carries its own node, its
+  selected text and its open state (the list reports `ListBox`).
+- A `Toast` is a live region: the stack keeps one `Status` node, or an `Alert` for an error or a
+  warning, whose text change a reader speaks.
+- `Label` / `MultiLabel` put their text on a node (a click-sensing `Label` is a selectable
+  `Button`), and the virtual keyboard's blank key is named "Space".
+- `Button::selected(true)` reports its toggled state, so the selected fill is not the only signal.
 
 **Theme**
 
@@ -146,6 +166,8 @@ on purpose**: bumping it, tagging and publishing is the release step, not part o
 - Scroll-bar geometry moved onto the theme and `Theme::install` pins it, so every `egui::ScrollArea`
   draws the same bar.
 - Documentation was rewritten as a landing-page README plus one reference page per area under `docs/`.
+- The examples are one showcase binary now: `examples/demo/main.rs` hosts each former standalone
+  example as a sidebar page, and the old example binaries are gone.
 - `CredentialsForm`'s announcement hook is `Send + Sync`, so a host can keep the form inside a
   `static`. The crate's other host-IO hooks already carried the bound.
 - `Modal` sets egui's modal layer while it is open, so keyboard focus cannot leave the dialog for the page
@@ -166,3 +188,12 @@ on purpose**: bumping it, tagging and publishing is the release step, not part o
   `Fill::solid(..)` / `.into()`, or set the palette colour and let `Theme` grade it.
 - `Theme` and `ThemeSpacing` own the scroll-bar geometry and the gradient fields, so code that built a
   theme or spacing with a struct literal must add `..Default::default()` (or the new fields).
+- The crate builds on **egui 0.38**; a host must move `egui`, `eframe` and `egui_extras` to 0.38 in
+  the same step. `Visuals::code_bg_color` became `Visuals::code.bg_color`, which `Theme::style` and
+  the built-in themes now set.
+- The optional `elegance` feature and the `egui-elegance` integration are gone: the `elegance`
+  feature, `Theme::install_elegance_theme`, `Theme::elegance_key`, `EleganceThemeKey` and
+  `elegance_theme_key()` no longer exist, and `full` no longer includes `elegance`. The integration
+  was off by default, so a plain build is unchanged.
+- The `secure-types` feature tracks `secure-types` 0.6 (from 0.5), so a host that shares a
+  `SecureString` with the crate must move to 0.6 as well.
