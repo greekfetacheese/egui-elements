@@ -113,7 +113,7 @@ variant.
 `theme.gradient_dir` chooses the axis — `TopDown` by default. The variant aims the ramps it
 derives; a fill that is already a gradient keeps its own axis, so a host-authored ramp is never
 re-aimed. `theme.with_gradient_dir(dir)` is the builder, and `GradientDir::ALL` is the selector
-order the editor and `cargo run --example gradient` both use:
+order the editor and `cargo run --example demo --features full` both use:
 
 ```rust
 let mut themed = theme.clone();

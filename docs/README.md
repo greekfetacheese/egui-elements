@@ -19,12 +19,12 @@ belong" has one answer.
 
 - **A reference entry** is *name · what it does · example*. Code first, prose after; the prose says what
   the code cannot (a default, a gotcha, why a builder exists).
-- **Every entry names its proof.** If an entry has an example under `examples/`, the page links it and
+- **Every entry names its proof.** If an entry has a page under `examples/demo/pages/`, the page links the demo page and
   the command to run it. A claim you cannot run is a claim to distrust.
 - **Specifications stay separate from usage.** `theme.md`, `gradient.md` and the numbered sections at the
   bottom of `layout.md` / `motion.md` are contracts (slot roles, the measure pass, the repaint rule).
   The reference sections at the top of those pages are the recipes that use them.
-- **A new widget adds a row** to the table in [widgets.md](widgets.md) and an example under `examples/` —
+- **A new widget adds a row** to the table in [widgets.md](widgets.md) and a page under `examples/demo/pages/` —
   not a section in the root README.
 
 ## Reading order

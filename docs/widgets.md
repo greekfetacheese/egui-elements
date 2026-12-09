@@ -9,35 +9,35 @@ cargo run --example demo --features full   # the whole gallery
 
 | Entry | Example |
 |---|---|
-| [Button](#button) | `cargo run --example demo` |
-| [Hold-to-confirm buttons](#hold-to-confirm-buttons) | `cargo run --example hold_to_confirm` |
-| [Checkboxes](#checkboxes) | `cargo run --example checkbox` |
-| [Radios](#radios) | `cargo run --example radio` |
-| [Switches](#switches) | `cargo run --example switch` |
-| [Sliders](#sliders) | `cargo run --example slider` |
-| [ComboBox](#combobox) | `cargo run --example combo_box` |
-| [TextEdit / SecureTextEdit](#textedit--securetextedit) | `cargo run --example text_edit` |
-| [Tabs](#tabs) | `cargo run --example tabs` |
-| [Chips](#chips) | `cargo run --example demo` |
-| [Label](#label) | `cargo run --example label_sections` |
-| [MultiLabel](#multilabel) | `cargo run --example demo` |
-| [Badges](#badges) | `cargo run --example badge` |
-| [Avatar groups](#avatar-groups) | `cargo run --example avatar` |
-| [Indicators](#indicators) | `cargo run --example indicator` |
-| [FPS meters](#fps-meters) | `cargo run --example fps_meter` |
-| [Rows](#rows) | `cargo run --example row --features lucide` |
-| [Frame](#frame) | `cargo run --example email` |
-| [Surfaces](#surfaces) | `cargo run --example email` |
-| [Gradient fills](#gradient-fills) | `cargo run --example gradient` |
-| [Scroll areas and dividers](#scroll-areas-and-dividers) | `cargo run --example demo` |
-| [Window](#window) | `cargo run --example demo` |
-| [Modal](#modal) | `cargo run --example demo` |
-| [Menus](#menus) | `cargo run --example menu` |
-| [Popover](#popover) | `cargo run --example popover` |
-| [Toasts](#toasts) | `cargo run --example toast` |
-| [Spinners](#spinners) | `cargo run --example spinner` |
-| [Ripples](#ripples) | `cargo run --example ripples` |
-| [Orbs](#orbs) | `cargo run --example orb` |
+| [Button](#button) | `cargo run --example demo --features full` |
+| [Hold-to-confirm buttons](#hold-to-confirm-buttons) | `cargo run --example demo --features full` |
+| [Checkboxes](#checkboxes) | `cargo run --example demo --features full` |
+| [Radios](#radios) | `cargo run --example demo --features full` |
+| [Switches](#switches) | `cargo run --example demo --features full` |
+| [Sliders](#sliders) | `cargo run --example demo --features full` |
+| [ComboBox](#combobox) | `cargo run --example demo --features full` |
+| [TextEdit / SecureTextEdit](#textedit--securetextedit) | `cargo run --example demo --features full` |
+| [Tabs](#tabs) | `cargo run --example demo --features full` |
+| [Chips](#chips) | `cargo run --example demo --features full` |
+| [Label](#label) | `cargo run --example demo --features full` |
+| [MultiLabel](#multilabel) | `cargo run --example demo --features full` |
+| [Badges](#badges) | `cargo run --example demo --features full` |
+| [Avatar groups](#avatar-groups) | `cargo run --example demo --features full` |
+| [Indicators](#indicators) | `cargo run --example demo --features full` |
+| [FPS meters](#fps-meters) | `cargo run --example demo --features full` |
+| [Rows](#rows) | `cargo run --example demo --features full` |
+| [Frame](#frame) | `cargo run --example demo --features full` |
+| [Surfaces](#surfaces) | `cargo run --example demo --features full` |
+| [Gradient fills](#gradient-fills) | `cargo run --example demo --features full` |
+| [Scroll areas and dividers](#scroll-areas-and-dividers) | `cargo run --example demo --features full` |
+| [Window](#window) | `cargo run --example demo --features full` |
+| [Modal](#modal) | `cargo run --example demo --features full` |
+| [Menus](#menus) | `cargo run --example demo --features full` |
+| [Popover](#popover) | `cargo run --example demo --features full` |
+| [Toasts](#toasts) | `cargo run --example demo --features full` |
+| [Spinners](#spinners) | `cargo run --example demo --features full` |
+| [Ripples](#ripples) | `cargo run --example demo --features full` |
+| [Orbs](#orbs) | `cargo run --example demo --features full` |
 
 ---
 
@@ -78,7 +78,7 @@ fn gallery(ui: &mut Ui, text: &mut String, modal_open: &mut bool) {
 
 Give each `ComboBox` / `SecureTextEdit` a unique `id_salt` if you repeat the same gallery on several surfaces (bg, frame, window). Otherwise their persistent state collides.
 
-Long option lists can be virtualized: `show_rows_ui(ui, row_height, total_rows, |ui, range| …)` builds only the rows in the viewport, and every row must lay out at exactly `row_height` (without `item_spacing.y`, which egui adds itself). The popup chrome is adjustable with `.popup_gap(points)` (default `ThemeSpacing::xs`) and `.popup_content_margin(points)` (default `5`), and its surface is themed through `ComboBoxVisuals::popup_bg` / `popup_border`. See `cargo run --example combo_box`.
+Long option lists can be virtualized: `show_rows_ui(ui, row_height, total_rows, |ui, range| …)` builds only the rows in the viewport, and every row must lay out at exactly `row_height` (without `item_spacing.y`, which egui adds itself). The popup chrome is adjustable with `.popup_gap(points)` (default `ThemeSpacing::xs`) and `.popup_content_margin(points)` (default `5`), and its surface is themed through `ComboBoxVisuals::popup_bg` / `popup_border`. See `cargo run --example demo --features full`.
 
 ## Button
 
@@ -329,7 +329,7 @@ from `SliderVisuals::from_theme(theme.colors)` to keep the rest.
 The slider's AccessKit node carries the formatted value, so a reader speaks what the screen shows
 (`"0.75 s"`, `"$42"`) instead of the bare number; the numeric value and the step stay on the node.
 
-Proof: `cargo run --example slider`.
+Proof: `cargo run --example demo --features full`.
 
 ## ComboBox
 
@@ -363,7 +363,7 @@ ComboBox::new("item", current).width(200.0).show_ui(ui, |ui| {
   tune the popup chrome; `.label("…")` puts a caption above the button; `.popup_max_height(..)` caps it.
 - It paints a real button, so its height is `inner_height.max(icon_width) + 2 × button_padding` —
   about 34 pt with default padding. A host row sized to `interact_size.y` (20) will be overflowed.
-- Proof: `examples/combo_box.rs` — `cargo run --example combo_box`.
+- Proof: `examples/demo/pages/combo_box.rs` — `cargo run --example demo --features full`.
 
 ## TextEdit / SecureTextEdit
 
@@ -392,7 +392,7 @@ ui.add(SecureTextEdit::singleline(&mut password).password(true));
 - `.accessible_name("Wallet name")` names the field for a reader, and `.accessible_hint(..)` is the spoken
   placeholder when the drawn hint is empty or should read differently; both stay unset by default, so a
   field with a visible label should use `labelled_by` rather than name itself twice.
-- Proof: `examples/text_edit.rs` — `cargo run --example text_edit`.
+- Proof: `examples/demo/pages/text_edit.rs` — `cargo run --example demo --features full`.
 
 ## Tabs
 
@@ -514,7 +514,7 @@ ui.add(
 - `.fill_width(true)` stretches the label to the available width; `.wrap()` / `.wrap_mode()` control
   wrapping. A label with an image must size it through the image's fitted size, not its native texture
   size — the crate does this for you when the image is passed to the constructor.
-- Proof: `examples/label_sections.rs` — `cargo run --example label_sections`.
+- Proof: `examples/demo/pages/label_sections.rs` — `cargo run --example demo --features full`.
 
 ## MultiLabel
 
@@ -640,7 +640,7 @@ overrides the clock, `Motion::instant()` snaps, and `.expand(false)` keeps a gro
 `Avatar::plate` / `.ink` override one entry. Keep initials to one or two characters: longer text is
 shrunk to fit the plate, and at small sizes it still ends up under the next avatar's ring.
 
-Run the proof with `cargo run --example avatar`.
+Run the proof with `cargo run --example demo --features full`.
 
 ## Indicators
 
@@ -675,7 +675,7 @@ The phase is derived from each light's id, so siblings in one row are staggered
 instead of beating in lockstep. The glow and the pulse paint outside the allocated
 square, exactly like the badge halo — leave a gap in a tight layout. A pulsing light
 repaints every frame; drop `.pulse(..)` when the state is static. Proof:
-`cargo run --example indicator`.
+`cargo run --example demo --features full`.
 
 ## FPS meters
 
@@ -719,7 +719,7 @@ instead (a pinned window cannot be dragged). Its title bar closes it: `is_open` 
 state and `set_open` restores it from a toolbar toggle, and nothing is painted while closed.
 Two meters need distinct window titles, because the title is the window id. `with_capacity`
 resizes the window and `clear` restarts the measurement.
-Proof: `cargo run --example fps_meter`.
+Proof: `cargo run --example demo --features full`.
 
 ## Rows
 
@@ -752,7 +752,7 @@ ui.add(
   second line is spoken.
 - The trailing closure runs in a right-aligned child `Ui` whose width the row measures, so the title
   truncates before it. `.id_salt(..)` salts that child when the same row repeats on several surfaces.
-- Proof: `examples/row.rs` — `cargo run --example row --features lucide`.
+- Proof: `examples/demo/pages/row.rs` — `cargo run --example demo --features full`.
 
 ## Frame
 
@@ -874,7 +874,7 @@ theme.install(ctx);
 The editor's **Fill** section flips the same field and shows the bevel depth slider. Panels,
 windows, popups and the modal card stay flat: an `egui::Frame` paints them and it takes one colour.
 
-`theme.gradient_dir` picks the axis (`TopDown` by default), and `cargo run --example gradient` shows
+`theme.gradient_dir` picks the axis (`TopDown` by default), and `cargo run --example demo --features full` shows
 all four `GradientDir` axes on the same widget set.
 
 Full contract — the mesh, the clamp, and what stays solid — in [`gradient.md`](gradient.md).
@@ -1011,7 +1011,7 @@ Menu::new("row_actions").show_below(&trigger, |ui| {
 - The popup surface is the theme's `window_frame` with a `ThemeSpacing::xs` margin, and it sits one
   `xs` step clear of its trigger; the flyout clears the parent panel by the same step, so the two
   never touch.
-- Proof: `examples/menu.rs` — `cargo run --example menu`.
+- Proof: `examples/demo/pages/menu.rs` — `cargo run --example demo --features full`.
 
 ## Popover
 
@@ -1042,7 +1042,7 @@ Popover::new("emoji", &mut open)
 - `.align(Align2)` is the cross-axis alignment against the anchor, so an `Above` card can hug its
   trigger's right edge; `.screen_margin(points)` insets the constrain rect by that amount.
 - It never flips itself: a host that needs side selection computes it from its own layout.
-- Proof: `examples/popover.rs` — `cargo run --example popover`.
+- Proof: `examples/demo/pages/popover.rs` — `cargo run --example demo --features full`.
 
 ## Toasts
 
@@ -1087,7 +1087,7 @@ The stack fades out only (never in), hovering a toast freezes its auto-dismiss
 countdown so it can be read or copied, and a settled stack requests no repaint.
 Clicking × starts the fade immediately; the "Clear all" pill does the same for every
 visible toast. Danger and warning tones are announced as ARIA alerts, the rest as
-status messages. Proof: `cargo run --example toast`.
+status messages. Proof: `cargo run --example demo --features full`.
 
 ## Spinners
 

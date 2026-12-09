@@ -6,7 +6,7 @@ Rows and columns for `egui-elements`, with the vocabulary of CSS flexbox.
 use egui_elements::layout::{Axis, CrossAlign, Flex, FlexUi, Item, ItemSize, Justify};
 ```
 
-Run the proof: `cargo run --example layout`.
+Run the proof: `cargo run --example demo --features full`.
 
 ---
 
@@ -110,8 +110,8 @@ index, `r.rect()` its rect and `r.fill(color)` paints the row band.
 `Table::key` is the invalidation knob: pass something that changes when the data changes shape (a page
 index, a length, a revision), not something that changes every frame.
 
-**Proof:** `cargo run --example layout` — six sections, each a shape hosts used to hand-roll. Product
-chrome: `cargo run --example email`.
+**Proof:** `cargo run --example demo --features full` — six sections, each a shape hosts used to hand-roll. Product
+chrome: `cargo run --example demo --features full`.
 
 ---
 

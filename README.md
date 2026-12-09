@@ -169,19 +169,12 @@ states, contrast policy, how to add a palette — is [docs/theme.md](docs/theme.
 
 | Example | What it proves | Command |
 |---|---|---|
-| `demo` | the capability gallery: palette swatches, every widget on `bg` / `frame1` / a `Window`, the editor | `cargo run --example demo --features full` |
-| `email` | product chrome: a mail UI built on `Flex`, spacing tokens, no magic gaps | `cargo run --example email` |
-| `telegram` | a two-pane `Flex` shell with overlays and a live theme-audit panel | `cargo run --features secure-types --example telegram` |
-| `layout` | six flex / table shapes that used to be hand-rolled arithmetic | `cargo run --example layout` |
-| `motion` | `animate`, `Fade`, `Collapse` on one screen | `cargo run --example motion` |
-| `particles` / `light` / `lightning` | each particle effect with its settings window | `cargo run --example particles` |
-| `popover` | anchored picker, action menu and above-side inspector | `cargo run --example popover` |
-| `gradient` | `Fill` / `Gradient` on frames and buttons | `cargo run --example gradient` |
+| `demo` | the single showcase binary: sidebar-nav over the palette/gradient sections, every widget page, effects with live settings, layout/motion engines, components, and the email/telegram application shells | `cargo run --example demo --features full` |
 
-Every widget also has its own proof example — `checkbox`, `radio`, `switch`, `slider`, `tabs`,
-`toast`, `badge`, `avatar`, `indicator`, `spinner`, `ripples`, `orb`, `popover`, `menu`, `combo_box`,
-`text_edit`, `hold_to_confirm`, `label_sections`, `fps_meter`. The table in
-[docs/widgets.md](docs/widgets.md) maps each entry to its example.
+Every former standalone example is now a page in this one binary (`examples/demo/pages/`):
+widgets, effects with live settings panels, the layout/motion engines, components, and the
+email/telegram application shells. The table in [docs/widgets.md](docs/widgets.md) maps each
+entry to its demo page.
 
 ## License
 
